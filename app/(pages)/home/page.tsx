@@ -60,8 +60,8 @@ const OklaHomePage = () => {
 
   const quickActions = [
     {
-      title: 'Okul Bul',
-      desc: 'Hayalindeki okulu keşfet',
+      title: 'Okul Bul & Yorum Yap',
+      desc: 'Okulları keşfet, puanla ve deneyimini paylaş!',
       icon: <Compass className="w-6 h-6" />,
       color: 'bg-blue-500',
       size: 'col-span-2 row-span-2',
@@ -77,7 +77,7 @@ const OklaHomePage = () => {
       image: '/oklaStar.png',
       href: '/okullar'
     },
-    {
+    /* {
       title: 'Karşılaştır',
       desc: 'En iyisini seç',
       icon: <TrendingUp className="w-5 h-5" />,
@@ -85,7 +85,18 @@ const OklaHomePage = () => {
       size: 'col-span-1 row-span-1',
       image: '/oklaTartı.png',
       href: '/okullar'
+    }, */
+    
+    {
+      title: 'Şikayet & İstekler',
+      desc: 'Okul ile ilgili şikayetler',
+      icon: <TrendingUp className="w-5 h-5" />,
+      color: 'bg-indigo-500',
+      size: 'col-span-1 row-span-1',
+      image: '/okla_okul_sikayet.png',
+      href: '/okullar'
     },
+
     {
       title: 'Okla Kit',
       desc: 'Araçlar & Rehberler',

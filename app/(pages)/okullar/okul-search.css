@@ -1,207 +1,210 @@
+/* =========================================
+   OKUL ARAMA SAYFASI - MODERN TASARIM
+   ========================================= */
+
+/* Temel Sıfırlama ve Değişkenler */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg-main: #f8fafc;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --card-hover-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
 .search-page {
   min-height: 100vh;
-  background-color: var(--background);
-  padding: 2rem 1rem;
+  background-color: var(--bg-main);
+  padding: 60px 20px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
 }
 
 .search-container {
-  max-width: 1200px;
+  max-width: 800px;
   margin: 0 auto;
 }
 
 /* Header */
 .search-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 40px;
 }
 
 .search-header h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--foreground);
-  margin-bottom: 0.5rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+  color: var(--text-dark);
 }
 
 .search-header p {
-  color: var(--muted-foreground);
-  font-size: 1rem;
+  font-size: 1.125rem;
+  color: var(--text-muted);
 }
 
-/* Search Box */
+/* Arama Kutusu Konteyneri */
 .search-box {
-  background-color: var(--card);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  margin-bottom: 2rem;
-  border: 1px solid var(--border);
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  margin-bottom: 32px;
 }
 
 .search-main {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .search-input-wrapper {
-  flex: 1;
   position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
 
 .search-input-wrapper svg {
   position: absolute;
-  left: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted-foreground);
+  left: 16px;
   width: 20px;
   height: 20px;
+  color: #94a3b8;
 }
 
 .search-input {
   width: 100%;
-  padding: 0.875rem 1rem 0.875rem 3rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  height: 52px;
+  padding: 0 16px 0 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-color);
   font-size: 1rem;
-  background-color: var(--background);
-  color: var(--foreground);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: all 0.2s ease;
 }
 
 .search-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.search-input::placeholder {
-  color: var(--muted-foreground);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
 }
 
 .search-btn {
-  padding: 0.875rem 2rem;
+  height: 52px;
   background-color: var(--primary);
-  color: var(--primary-foreground);
+  color: white;
   border: none;
-  border-radius: var(--radius);
-  font-size: 1rem;
+  padding: 0 28px;
+  border-radius: 12px;
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
+  font-size: 1rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.search-btn:hover {
-  background-color: #2563eb;
+.search-btn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
   transform: translateY(-1px);
 }
 
 .search-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.7;
   cursor: not-allowed;
-  transform: none;
 }
 
-/* Filters */
+.search-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Filtreler */
 .filters-toggle {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  gap: 8px;
+  background: transparent;
   border: none;
-  border-radius: var(--radius);
-  font-size: 0.875rem;
+  color: var(--text-muted);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s;
+  padding: 8px 4px;
+  transition: color 0.2s;
 }
 
 .filters-toggle:hover {
-  background-color: var(--muted);
+  color: var(--primary);
 }
 
 .filters-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.filter-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+  animation: fadeIn 0.3s ease;
 }
 
 .filter-group label {
+  display: block;
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--foreground);
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
 }
 
 .filter-select {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.875rem;
-  background-color: var(--background);
-  color: var(--foreground);
-  cursor: pointer;
-  transition: border-color 0.2s;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: #fff;
+  font-size: 0.95rem;
 }
 
-.filter-select:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-
-/* Results Info */
+/* Sonuç Bilgisi */
 .results-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 20px;
 }
 
 .results-count {
-  font-size: 0.875rem;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
 .results-count span {
-  font-weight: 600;
-  color: var(--foreground);
+  font-weight: 700;
+  color: var(--text-dark);
 }
 
-/* Results Grid */
+/* Sonuç Kartları Grid */
 .results-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
-/* School Card */
 .school-card {
-  background-color: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  cursor: pointer;
-  transition: all 0.2s;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
   text-align: left;
-  width: 100%;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .school-card:hover {
   border-color: var(--primary);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  box-shadow: var(--card-hover-shadow);
   transform: translateY(-2px);
 }
 
@@ -209,146 +212,137 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 0.75rem;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .school-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--foreground);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
   line-height: 1.4;
-  flex: 1;
-  margin-right: 0.5rem;
 }
 
 .school-type-badge {
-  padding: 0.25rem 0.75rem;
-  background-color: var(--secondary);
+  background-color: #eff6ff;
   color: var(--primary);
-  border-radius: 9999px;
+  padding: 6px 12px;
+  border-radius: 8px;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .school-location {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
 .school-location svg {
-  width: 16px;
-  height: 16px;
-  color: var(--accent);
+  width: 18px;
+  height: 18px;
+  stroke: var(--text-muted);
 }
 
-/* Loading State */
+/* Boş Durum (Empty State) */
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-muted);
+}
+
+.empty-state svg {
+  margin-bottom: 20px;
+  color: #cbd5e1;
+}
+
+.empty-state h3 {
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+/* Yükleniyor Spinner */
 .loading-spinner {
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 3rem;
+  padding: 40px;
 }
 
 .spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--border);
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0;
   border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
+}
+
+/* Daha Fazla Göster Butonu */
+.load-more-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.load-more-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  padding: 12px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.load-more-btn:hover:not(:disabled) {
+  background: var(--bg-main);
+  border-color: var(--text-muted);
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-/* Empty State */
-.empty-state {
-  text-align: center;
-  padding: 4rem 2rem;
-  background-color: var(--card);
-  border-radius: var(--radius);
-  border: 1px dashed var(--border);
-}
-
-.empty-state svg {
-  width: 64px;
-  height: 64px;
-  color: var(--muted-foreground);
-  margin-bottom: 1rem;
-}
-
-.empty-state h3 {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--foreground);
-  margin-bottom: 0.5rem;
-}
-
-.empty-state p {
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-}
-
-/* Load More Button */
-.load-more-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
-}
-
-.load-more-btn {
-  padding: 0.875rem 2rem;
-  background-color: var(--secondary);
-  color: var(--secondary-foreground);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.load-more-btn:hover {
-  background-color: var(--muted);
-  border-color: var(--primary);
-}
-
-.load-more-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
+/* Mobil Uyumluluk (Responsive) */
+@media (max-width: 640px) {
+  .search-header h1 {
+    font-size: 1.8rem;
+  }
+  
   .search-main {
     flex-direction: column;
   }
-
+  
+  .search-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
   .filters-grid {
     grid-template-columns: 1fr;
   }
-
-  .results-grid {
-    grid-template-columns: 1fr;
+  
+  .school-card-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
-
-  .search-header h1 {
-    font-size: 1.5rem;
+  
+  .school-type-badge {
+    margin-top: 8px;
   }
 }
-
-
-
-
-
-
-
-

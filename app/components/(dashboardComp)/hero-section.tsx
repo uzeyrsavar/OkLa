@@ -60,7 +60,9 @@ export function HeroSection() {
 
           {/* CTA Buttons */}
           <div className="animate-fade-in flex flex-col sm:flex-row items-center justify-center gap-4 mb-16  duration-700 delay-400">
-            <Button size="lg" className="px-8 py-6 text-base font-medium rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/25">
+            <Button size="lg" className="px-8 py-6 text-base font-medium rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/25"
+            onClick={()=> window.location.href = '/okullar'}
+            >
               Ücretsiz Başla
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>

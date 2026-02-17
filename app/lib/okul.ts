@@ -1,6 +1,5 @@
 'use client'
 import { supabase } from "@/app/lib/supabase";
-import { useState } from "react";
 
 const PAGE_SIZE = 20;
 

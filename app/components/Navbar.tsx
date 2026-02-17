@@ -58,10 +58,10 @@ export function Navbar() {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
-            <Button variant="ghost" className="text-sm font-medium">
+            <Button variant="ghost" className="text-sm font-medium" onClick={()=> window.location.href = '/giris'}>
               Giriş Yap
             </Button>
-            <Button className="text-sm font-medium px-6 transition-all duration-300 hover:scale-105">
+            <Button className="text-sm font-medium px-6 transition-all duration-300 hover:scale-105" onClick={()=> window.location.href = '/okullar'}>
               Başla
             </Button>
           </div>
@@ -98,10 +98,10 @@ export function Navbar() {
               </Link>
             ))}
             <div className="flex flex-col gap-2 px-4 pt-4">
-              <Button variant="outline" className="w-full bg-transparent">
+              <Button variant="outline" className="w-full bg-transparent" onClick={()=> window.location.href = '/giris'}>
                 Giriş Yap
               </Button>
-              <Button className="w-full">Başla</Button>
+              <Button className="w-full" onClick={()=> window.location.href = '/okullar'}>Başla</Button>
             </div>
           </div>
         </div>

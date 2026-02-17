@@ -35,6 +35,7 @@ export function CTASection() {
                 size="lg"
                 variant="secondary"
                 className="px-8 py-6 text-base font-medium rounded-xl transition-all duration-300 hover:scale-105"
+                onClick={()=> window.location.href = '/giris'}
               >
                 Ucretsiz Hesap Olustur
                 <ArrowRight className="w-5 h-5 ml-2" />
