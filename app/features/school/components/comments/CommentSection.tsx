@@ -23,6 +23,9 @@ export function CommentSection({ schoolSıra }: CommentSectionProps) {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const [status, setStatus] = useState<CommentStatus>("loading")
   const [comments, setComments] = useState<yorumlarTypes[]>([])
+  const handleNewComment = (newComment: yorumlarTypes) => {
+    setComments((prevComments) => [newComment, ...prevComments]);
+  };
 
   const commentCount = comments.length
 
@@ -73,6 +76,7 @@ export function CommentSection({ schoolSıra }: CommentSectionProps) {
         onTypeChange={setCommentType}
         onCategoryChange={setCategory}
         schoolSıra={schoolSıra}
+        onCommentAdded={handleNewComment}
       />
 
       <div className="comments-list">

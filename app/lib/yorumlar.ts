@@ -41,13 +41,15 @@ export async function addComment(
       YORUM_BEGENI_SAYISI: 0,
       YORUM_TARİH: new Date().toISOString()
     })
+    .select() // BU SATIR ÖNEMLİ: Yeni eklenen satırı döndürür
+    .single();
 
   if (error) {
-    console.error("Yorum ekleme hatası:", error)
-    throw error
+    console.error("Yorum ekleme hatası:", error);
+    throw error;
   }
 
-  return data
+  return data; // Yeni yorum objesi döner
 }
 
 
@@ -93,6 +95,8 @@ export async function addLikeForComment(user:string,commentID:string){
 }
 
 
+
+
     alert('Yorum Beğenildi.')
 
     if(error) alert('Yorum Beğenilemedi! '+ error.message)
@@ -103,4 +107,56 @@ export async function addLikeForComment(user:string,commentID:string){
 
   
 }
+
+
+
+
+
+
+
+export async function reportComment(reporterUID: string, commentID: string) {
+  // Önce bu kullanıcı daha önce raporlamış mı kontrol et
+  const { data: existingReport } = await supabase
+    .from('yorum_raporları')
+    .select('*')
+    .eq('raporlayan_user_uid', reporterUID)
+    .eq('raporlanan_yorum_id', commentID)
+    .maybeSingle();
+
+  if (existingReport) {
+    alert('Bu yorumu zaten raporladınız.');
+    return;
+  }
+
+  // Rapor kaydını ekle
+  const { error: reportError } = await supabase
+    .from('yorum_raporları')
+    .insert({
+      raporlayan_user_uid: reporterUID,
+      raporlanan_yorum_id: commentID
+    });
+
+  if (reportError) {
+    alert('Rapor iletilemedi: ' + reportError.message);
+    return;
+  }
+
+  // Yorumlar tablosundaki sayacı artır
+  const { data: currentComment } = await supabase
+    .from('yorumlar')
+    .select('YORUM_REPORT_SAYISI')
+    .eq('YORUM_ID', commentID)
+    .single();
+
+  if (currentComment) {
+    await supabase
+      .from('yorumlar')
+      .update({ YORUM_REPORT_SAYISI: (currentComment.YORUM_REPORT_SAYISI || 0) + 1 })
+      .eq('YORUM_ID', commentID);
+  }
+
+  alert('Raporunuz incelenmek üzere iletildi.');
+}
+
+
 
