@@ -16,16 +16,11 @@ export function SchoolState({
   actionLabel,
 }: SchoolStateProps) {
   return (
-    <div className="relative flex flex-col items-center justify-center h-screen gap-4 text-center">
-      <p className="text-xl font-semibold text-foreground">{title}</p>
-      {description && (
-        <p className="text-muted-foreground max-w-md">{description}</p>
-      )}
+    <div className="school-state-wrapper">
+      <p className="school-state-title">{title}</p>
+      {description && <p className="school-state-description">{description}</p>}
       {actionHref && actionLabel && (
-        <Link
-          href={actionHref}
-          className="px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition"
-        >
+        <Link href={actionHref} className="btn-primary-gradient">
           {actionLabel}
         </Link>
       )}

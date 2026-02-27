@@ -33,13 +33,16 @@ export default function OkulDetay() {
       setStatus("notFound")
       return
     }
+
     setStatus("loading")
     const { data, error } = await getSchoolBySlug(schoolSlug)
+
     if (!data) {
       setSchoolData(null)
       setStatus(error === "NOT_FOUND" ? "notFound" : "error")
       return
     }
+
     setSchoolData(data)
     setStatus("success")
   }, [schoolSlug])
@@ -49,18 +52,15 @@ export default function OkulDetay() {
   }, [loadSchool])
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background to-secondary/20">
-      {/* Background decorative elements */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-sky-500/5 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 right-0 w-64 h-64 bg-blue-400/5 rounded-full blur-3xl" />
+    <div className="school-page-shell">
+      <div className="school-page-bg" aria-hidden="true">
+        <div className="bg-orb orb-one" />
+        <div className="bg-orb orb-two" />
+        <div className="bg-orb orb-three" />
       </div>
 
       {status === "loading" && (
-        <div className="relative flex items-center justify-center h-screen text-muted-foreground text-lg">
-          {SCHOOL_PAGE_TEXT.loading}
-        </div>
+        <div className="school-loading-state">{SCHOOL_PAGE_TEXT.loading}</div>
       )}
 
       {status === "notFound" && (
@@ -73,15 +73,15 @@ export default function OkulDetay() {
 
       {status === "error" && (
         <SchoolState
-          title="Bir ÅŸeyler ters gitti"
-          description="Okul bilgileri yÃ¼klenirken bir hata oluÅŸtu."
+          title="Bir seyler ters gitti"
+          description="Okul bilgileri yuklenirken bir hata olustu."
           actionHref="/okullar"
           actionLabel={SCHOOL_PAGE_TEXT.backToSchools}
         />
       )}
 
       {status === "success" && schoolData && (
-        <div className="relative max-w-7xl mx-auto px-4 py-8">
+        <div className="school-page-content">
           <SchoolBreadcrumb schoolName={schoolData.KURUM_ADI} />
 
           <SchoolHeader
@@ -94,7 +94,7 @@ export default function OkulDetay() {
 
           <SchoolStats schoolData={schoolData} />
           <SchoolInfo schoolData={schoolData} />
-          <CommentSection schoolSıra={schoolData.KURUM_SIRA} />
+          <CommentSection schoolSira={schoolData.KURUM_SIRA} />
         </div>
       )}
     </div>

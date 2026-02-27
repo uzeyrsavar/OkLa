@@ -36,7 +36,7 @@ export function StarRating({
           onMouseEnter={() => interactive && onHover?.(star)}
           onMouseLeave={() => interactive && onHoverEnd?.()}
           aria-checked={star === activeValue}
-          aria-label={`${star} yÄ±ldÄ±z`}
+          aria-label={`${star} yildiz`}
           role="radio"
         >
           <Star

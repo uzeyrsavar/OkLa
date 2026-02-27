@@ -12,105 +12,61 @@ export function SchoolInfo({ schoolData }: SchoolInfoProps) {
   const infoItems = buildSchoolInfoItems(schoolData)
 
   return (
-    <div className="bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-xl border border-slate-200 hover:shadow-2xl transition-all duration-300">
-
-      {/* TITLE */}
-      <h2 className="flex items-center gap-4 text-2xl font-bold text-slate-800 mb-6">
-
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-lg">
-          <Info className="text-white" />
+    <div className="info-section-card">
+      <h2 className="section-title">
+        <div className="title-icon-bg">
+          <Info className="icon-md" />
         </div>
-
-        Okul Hakkında
+        Okul Hakkinda
       </h2>
 
-      {/* DESCRIPTION */}
-      <div className="bg-slate-50 rounded-2xl p-5 mb-8 border">
-        <p className="text-slate-600 leading-relaxed">
-          Türkiye'nin köklü eğitim kurumlarından biri olan bu okul, akademik
-          başarıları ve sosyal imkanlarıyla öne çıkmaktadır.
+      <div className="description-box">
+        <p>
+          Turkiye&apos;nin koklu egitim kurumlarindan biri olan bu okul, akademik
+          basarilari ve sosyal imkanlariyla one cikmaktadir.
         </p>
       </div>
 
-      {/* GRID */}
-      <div className="grid md:grid-cols-2 gap-10">
-
-        {/* SCHOOL INFO */}
+      <div className="info-details-grid">
         <div>
-          <h3 className="text-lg font-semibold text-slate-700 mb-4">
-            Okul Bilgileri
-          </h3>
-
-          <div className="space-y-4">
+          <h3 className="option-group-label">Okul Bilgileri</h3>
+          <div>
             {infoItems.map((item) => (
-              <div
-                key={item.label}
-                className="flex items-center gap-4 p-3 rounded-xl hover:bg-blue-50 transition"
-              >
-
-                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
+              <div key={item.label} className="detail-item-row">
+                <div className="detail-icon-wrapper">
                   <item.icon size={18} />
                 </div>
-
                 <div>
-                  <span className="text-sm text-slate-500">
-                    {item.label}
-                  </span>
-                  <p className="font-medium text-slate-700">
-                    {item.value}
-                  </p>
+                  <span className="detail-label">{item.label}</span>
+                  <p className="detail-value">{item.value}</p>
                 </div>
-
               </div>
             ))}
           </div>
         </div>
 
-        {/* CONTACT */}
         <div>
-          <h3 className="text-lg font-semibold text-slate-700 mb-4">
-            İletişim Bilgileri
-          </h3>
-
-          <div className="space-y-4 mb-6">
+          <h3 className="option-group-label">Iletisim Bilgileri</h3>
+          <div>
             {CONTACT_ITEMS.map((item) => (
-              <div
-                key={item.label}
-                className="flex items-center gap-4 p-3 rounded-xl hover:bg-emerald-50 transition"
-              >
-
-                <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600">
+              <div key={item.label} className="detail-item-row">
+                <div className="detail-icon-wrapper">
                   <item.icon size={18} />
                 </div>
-
                 <div>
-                  <span className="text-sm text-slate-500">
-                    {item.label}
-                  </span>
-                  <p className="font-medium text-slate-700">
-                    {item.value}
-                  </p>
+                  <span className="detail-label">{item.label}</span>
+                  <p className="detail-value">{item.value}</p>
                 </div>
-
               </div>
             ))}
           </div>
 
-          {/* MAP PLACEHOLDER */}
-          <div className="flex flex-col items-center justify-center border-2 border-dashed rounded-2xl p-6 text-slate-400">
-
+          <div className="map-placeholder-box">
             <MapPin size={32} />
-
-            <p className="mt-2">
-              Harita yakında eklenecek
-            </p>
-
+            <p>Harita yakinda eklenecek</p>
           </div>
-
         </div>
-
       </div>
-
     </div>
   )
 }

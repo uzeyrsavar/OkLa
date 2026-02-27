@@ -22,9 +22,9 @@ import type {
 /* PAGE TEXT */
 
 export const SCHOOL_PAGE_TEXT = {
-  loading: "Okul Yükleniyor...",
-  notFoundTitle: "Okul Bulunamadı",
-  backToSchools: "Geri Dön",
+  loading: "Okul Yukleniyor...",
+  notFoundTitle: "Okul Bulunamadi",
+  backToSchools: "Geri Don",
   breadcrumbHome: "Ana Sayfa",
   breadcrumbSchools: "Okullar",
 } as const
@@ -33,12 +33,12 @@ export const SCHOOL_PAGE_TEXT = {
 
 export const COMMENT_TEXT = {
   title: "Yorumlar",
-  ratingLabel: "Değerlendirmeniz",
-  ratingSelected: "Seçildi",
-  placeholder: "Bu okul hakkında düşüncelerinizi paylaşın...",
+  ratingLabel: "Degerlendirmeniz",
+  ratingSelected: "secildi",
+  placeholder: "Bu okul hakkinda dusuncelerinizi paylasin...",
   submit: "Yorum Yap",
-  empty: "Henüz yorum yapılmamış.",
-  loadMore: "Daha Fazla Yorum Yükle",
+  empty: "Henuz yorum yapilmamis.",
+  loadMore: "Daha Fazla Yorum Yukle",
 } as const
 
 /* STATS */
@@ -51,7 +51,7 @@ export const buildSchoolStats = (schoolData: schoolTypes): SchoolStatItem[] => [
     theme: "blue",
   },
   {
-    label: "Yerleşme Oranı",
+    label: "Yerlesme Orani",
     value: "%98.5",
     icon: TrendingUp,
     theme: "indigo",
@@ -63,7 +63,7 @@ export const buildSchoolStats = (schoolData: schoolTypes): SchoolStatItem[] => [
     theme: "amber",
   },
   {
-    label: "Başarı Sırası",
+    label: "Basari Sirasi",
     value: "Top 10",
     icon: GraduationCap,
     theme: "emerald",
@@ -73,12 +73,12 @@ export const buildSchoolStats = (schoolData: schoolTypes): SchoolStatItem[] => [
 /* SCHOOL INFO */
 
 export const buildSchoolInfoItems = (schoolData: schoolTypes): InfoItem[] => [
-  { label: "Okul Türü", value: schoolData.KURUM_TUR_ADI, icon: Building2 },
-  { label: "İl", value: schoolData.IL_ADI, icon: MapPin },
-  { label: "İlçe", value: schoolData.ILCE_ADI, icon: MapPin },
+  { label: "Okul Turu", value: schoolData.KURUM_TUR_ADI, icon: Building2 },
+  { label: "Il", value: schoolData.IL_ADI, icon: MapPin },
+  { label: "Ilce", value: schoolData.ILCE_ADI, icon: MapPin },
   { label: "Okul Kodu", value: schoolData.KURUM_SIRA, icon: Hash },
-  { label: "Taban Puan", value: "Belirtilmemiş", icon: Award },
-  { label: "Kuruluş Yılı", value: "1964", icon: Calendar },
+  { label: "Taban Puan", value: "Belirtilmemis", icon: Award },
+  { label: "Kurulus Yili", value: "1964", icon: Calendar },
 ]
 
 /* CONTACT */

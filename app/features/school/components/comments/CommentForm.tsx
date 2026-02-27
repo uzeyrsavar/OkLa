@@ -1,191 +1,157 @@
 "use client"
 
-import { Send, User, CheckCircle2, AlertCircle, Loader2 } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useState, useCallback } from "react"
+import { Check, Loader2, Send, User } from "lucide-react"
 import { COMMENT_TEXT } from "../../constants"
+import { OptionGroup } from "./OptionGroup"
 import { StarRating } from "./StarRating"
-import { supabase } from "@/app/lib/supabase"
-import { addComment } from "@/app/lib/yorumlar"
-import { yorumlarTypes } from "@/app/yorumTypes"
 
-interface CommentFormProps {
+type CommentSubmitData = {
+  text: string
   rating: number
-  hoverRating: number
-  comment: string
-  commentType: string
+  type: string
   category: string
-  onRatingChange: (value: number) => void
-  onRatingHover: (value: number) => void
-  onRatingHoverEnd: () => void
-  onCommentChange: (value: string) => void
-  onTypeChange: (value: string) => void
-  onCategoryChange: (value: string) => void
-  schoolSıra: number
-  // Sayfayı yenilemeden listeyi güncellemek için gerekli prop
-  onCommentAdded: (newComment: yorumlarTypes) => void 
 }
 
+interface CommentFormProps {
+  isSubmitting?: boolean
+  submitError?: string | null
+  onSubmit: (data: CommentSubmitData) => Promise<boolean> | boolean
+}
+
+const commentTypes = [
+  { value: "review", label: "Yorum" },
+  { value: "question", label: "Soru" },
+  { value: "complaint", label: "Sikayet" },
+  { value: "suggestion", label: "Istek" },
+]
+
+const categories = [
+  { value: "academics", label: "Akademik", description: "Dersler ve mufredat" },
+  { value: "facilities", label: "Fiziksel", description: "Bina ve imkanlar" },
+  { value: "staff", label: "Kadro", description: "Ogretmen ve yonetim" },
+  { value: "community", label: "Sosyal", description: "Kultur ve etkinlik" },
+]
+
 export function CommentForm({
-  rating,
-  hoverRating,
-  comment,
-  onRatingChange,
-  onRatingHover,
-  onRatingHoverEnd,
-  onCommentChange,
-  schoolSıra,
-  onCommentAdded,
+  isSubmitting = false,
+  submitError,
+  onSubmit,
 }: CommentFormProps) {
-  
-  // UI Durumları
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [showSuccess, setShowSuccess] = useState(false)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  
-  const successTimerRef = useRef<number | null>(null)
+  const [text, setText] = useState("")
+  const [rating, setRating] = useState(0)
+  const [hoveredRating, setHoveredRating] = useState(0)
+  const [type, setType] = useState("review")
+  const [category, setCategory] = useState("")
+  const [submitted, setSubmitted] = useState(false)
 
-  // Temizlik: Component unmount olduğunda timer'ı temizle
-  useEffect(() => {
-    return () => {
-      if (successTimerRef.current) window.clearTimeout(successTimerRef.current)
-    }
-  }, [])
+  const handleSubmit = useCallback(async () => {
+    if (!text.trim() || rating === 0 || isSubmitting) return
 
-  async function handleCommentSubmit() {
-    // Validasyonlar
-    if (!comment.trim()) {
-      setErrorMessage("Lütfen bir yorum yazın.")
-      return
-    }
-    if (rating === 0) {
-      setErrorMessage("Lütfen bir puan verin.")
-      return
-    }
+    const success = await onSubmit({ text, rating, type, category })
+    if (!success) return
 
-    setIsSubmitting(true)
-    setErrorMessage(null)
-
-    try {
-      const { data: { user } } = await supabase.auth.getUser()
-
-      if (!user) {
-        setErrorMessage("Yorum yapmak için giriş yapmalısınız.")
-        setIsSubmitting(false)
-        return
-      }
-
-      const rawMeta = user.user_metadata
-      const userMeta: yorumlarTypes["USER_METADATA"] = {
-        sub: user.id,
-        name: rawMeta?.name ?? rawMeta?.full_name ?? "Anonim",
-        email: user.email,
-        picture: rawMeta?.avatar_url ?? rawMeta?.picture,
-      }
-
-      // Hook'u çağır (addComment fonksiyonun .select().single() döndürmeli)
-      const newAddedComment = await addComment(
-        comment, 
-        schoolSıra, 
-        user.id, 
-        userMeta
-      )
-
-      if (newAddedComment) {
-        // 1. Parent state'i güncelle (Sayfa yenilemeden yorumun görünmesini sağlar)
-        onCommentAdded(newAddedComment)
-
-        // 2. Formu temizle
-        onCommentChange("")
-        onRatingChange(0)
-
-        // 3. Başarı bildirimi göster
-        setShowSuccess(true)
-        successTimerRef.current = window.setTimeout(() => {
-          setShowSuccess(false)
-        }, 3000)
-      }
-    } catch (err: any) {
-      setErrorMessage(err.message || "Yorum gönderilirken bir hata oluştu.")
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+    setText("")
+    setRating(0)
+    setType("review")
+    setCategory("")
+    setSubmitted(true)
+    window.setTimeout(() => setSubmitted(false), 2500)
+  }, [text, rating, type, category, onSubmit, isSubmitting])
 
   return (
-    <div className="comment-input-area relative">
+    <div className="comment-input-area">
       <div className="input-flex-wrapper">
         <div className="user-avatar-placeholder">
           <User className="icon-md" />
         </div>
 
-        <div className="input-content w-full">
+        <div className="input-content">
           <label className="input-label">{COMMENT_TEXT.ratingLabel}</label>
-
           <StarRating
             value={rating}
-            hoverValue={hoverRating}
-            size="lg"
+            hoverValue={hoveredRating}
+            onChange={setRating}
+            onHover={setHoveredRating}
+            onHoverEnd={() => setHoveredRating(0)}
+            size="md"
             interactive
-            onChange={onRatingChange}
-            onHover={onRatingHover}
-            onHoverEnd={onRatingHoverEnd}
           />
+          <span className="rating-desc-text">
+            {rating > 0
+              ? `${rating}/5 ${COMMENT_TEXT.ratingSelected}`
+              : "1-5 arasi puan secin"}
+          </span>
 
-          {rating > 0 && (
-            <span className="rating-desc-text text-indigo-600 font-medium ml-2 transition-all">
-              {rating} / 5 Yıldız Seçildi
-            </span>
-          )}
-
-          <div className="relative mt-4">
-            <textarea
-              value={comment}
-              onChange={(e) => {
-                onCommentChange(e.target.value)
-                if (errorMessage) setErrorMessage(null)
-              }}
-              className={`custom-textarea w-full p-4 rounded-2xl border transition-all outline-none ${
-                errorMessage ? "border-red-300 bg-red-50" : "border-slate-200 focus:border-indigo-500"
-              }`}
-              rows={4}
-              placeholder={COMMENT_TEXT.placeholder}
-              disabled={isSubmitting}
+          <div className="comment-option-grid">
+            <OptionGroup
+              label="Yorum Turu"
+              value={type}
+              options={commentTypes}
+              onChange={setType}
+            />
+            <OptionGroup
+              label="Kategori"
+              value={category}
+              options={categories}
+              variant="card"
+              onChange={(nextValue) =>
+                setCategory((current) => (current === nextValue ? "" : nextValue))
+              }
             />
           </div>
 
-          {/* Hata Mesajı */}
-          {errorMessage && (
-            <div className="flex items-center gap-2 text-red-500 text-sm mt-2 animate-in fade-in slide-in-from-top-1">
-              <AlertCircle className="w-4 h-4" />
-              {errorMessage}
-            </div>
+          <label htmlFor="school-comment-input" className="input-label">
+            Yorumunuz
+          </label>
+
+          <textarea
+            id="school-comment-input"
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            placeholder={COMMENT_TEXT.placeholder}
+            rows={3}
+            className={`custom-textarea ${submitError ? "is-error" : ""}`}
+            disabled={isSubmitting}
+          />
+
+          {submitError && (
+            <p className="form-error-message" role="alert">
+              {submitError}
+            </p>
           )}
 
-          <div className="comment-form-actions flex items-center gap-4 mt-4 h-12">
-            <button 
-              type="button" 
-              className="btn-primary-gradient flex items-center gap-2 px-6 py-2.5 bg-indigo-600 text-white rounded-xl font-bold hover:shadow-lg disabled:opacity-50 transition-all"
-              onClick={handleCommentSubmit}
-              disabled={isSubmitting}
+          <div
+            className="comment-form-actions"
+            data-success={submitted ? "true" : "false"}
+          >
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={!text.trim() || rating === 0 || isSubmitting}
+              className="btn-primary-gradient"
             >
               {isSubmitting ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="icon-sm spin" />
+              ) : submitted ? (
+                <Check className="icon-sm" />
               ) : (
-                <Send className="w-4 h-4" />
+                <Send className="icon-sm" />
               )}
-              {isSubmitting ? "Gönderiliyor..." : COMMENT_TEXT.submit}
+              {isSubmitting
+                ? "Gonderiliyor..."
+                : submitted
+                  ? "Gonderildi"
+                  : COMMENT_TEXT.submit}
             </button>
-
-            {/* Başarı Bildirimi */}
-            {showSuccess && (
-              <div className="flex items-center gap-2 text-emerald-600 font-bold animate-in zoom-in duration-300">
-                <CheckCircle2 className="w-5 h-5" />
-                <span>Yorumunuz başarıyla eklendi!</span>
-              </div>
-            )}
+            <span className={`submit-success ${submitted ? "visible" : ""}`}>
+              Yorumunuz paylasildi.
+            </span>
           </div>
         </div>
       </div>
     </div>
   )
 }
+
+export type { CommentSubmitData }

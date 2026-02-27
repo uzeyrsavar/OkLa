@@ -42,7 +42,7 @@ export function CommentList({
   if (status === "error") {
     return (
       <div className="state-message error" role="alert">
-        Yorumlar yüklenirken bir hata oluştu.
+        Yorumlar yuklenirken bir hata olustu.
       </div>
     )
   }
@@ -52,7 +52,7 @@ export function CommentList({
       <div className="empty-state" role="status" aria-live="polite">
         <div className="empty-state-icon" />
         <p>{COMMENT_TEXT.empty}</p>
-        <span className="empty-state-subtitle">İlk yorumu siz yazın.</span>
+        <span className="empty-state-subtitle">Ilk yorumu siz yazin.</span>
       </div>
     )
   }
